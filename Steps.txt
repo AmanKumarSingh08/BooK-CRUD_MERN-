@@ -1,0 +1,77 @@
+npm i axios ---- (in frontend) to send frontend data in backend 
+
+npm i axios  ----- (In backend) to give permission to unkown api post req from frontend 
+
+
+
+
+
+
+
+
+
+
+
+
+
+in backend
+
+// 1 . we craete a index.js , then connetion to DB
+// 2. then We crearte DB schema in Model Folder
+// 3 . Then we create routes
+// 4 . then Conrroller all logic to save info in DB
+
+
+
+
+
+
+
+
+in frontend
+
+
+
+1- we use usestae too save form details in set --
+
+-- to save in usesate 
+
+-const Home = () => {
+  const [bookForm, setBookForm] = useState({
+    BookName: "",
+    BookTitle: "",
+    Author: "",
+    SellingPrice: "",
+    PublishDate: "",
+  });
+
+  const handleFormChange = (e)=>{
+    const {name, value} = e.target;
+    setBookForm((prev)=>({
+        ...prev,
+        [name]:value
+    }))
+  }
+
+
+  <input
+            type="text"
+            placeholder="Book Name"
+            className="w-full border border-gray-100 rounded-sm outline-1 outline-gray500"
+            name = "BookName"
+            value={bookForm.BookName}
+            onChange={handleFormChange}
+          />
+
+
+
+2 ... then we are doing axios for data fetching in frontend..
+
+-- to sending usestate form or data in backend 
+
+ --  for that we make - axiosinsttance.js file,
+ --- after making import in home.jsx and make handlesubmit and call it on (submit button)
+
+ now we ready to make add req in DB or Backend 
+
+  ---- But one (Cores) problem - aap kisi bhi unknown api pe req nhi bhej sakte hai , so hame ish api req ko backend pe accessable krna hoga by download -- npm i Cores and just (app.use(cors());) use it in index.js 
